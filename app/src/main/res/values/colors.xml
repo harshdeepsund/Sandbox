@@ -1,0 +1,6 @@
+<resources>
+    <color name="sandbox_primary">#245A73</color>
+    <color name="sandbox_primary_dark">#173D50</color>
+    <color name="sandbox_accent">#B3261E</color>
+    <color name="sandbox_surface">#FFFFFF</color>
+</resources>

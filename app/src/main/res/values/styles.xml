@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.MediaSandbox" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/sandbox_primary</item>
+        <item name="colorPrimaryVariant">@color/sandbox_primary_dark</item>
+        <item name="colorSecondary">@color/sandbox_primary</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/sandbox_surface</item>
+        <item name="android:navigationBarColor">@color/sandbox_surface</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

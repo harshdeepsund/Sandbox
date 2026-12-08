@@ -1,0 +1,57 @@
+name: Android Build and Manifest Security Audit
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Assemble debug APK
+        run: gradle --no-daemon assembleDebug
+
+      - name: Audit merged APK permissions
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          permissions="$("$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest permissions "$apk")"
+          printf '%s\n' "$permissions"
+          unexpected="$(printf '%s\n' "$permissions" | sed '/^[[:space:]]*$/d' | grep -Fxv 'android.permission.INTERNET' || true)"
+          if [[ -n "$unexpected" ]]; then
+            printf 'Unexpected manifest permission(s):\n%s\n' "$unexpected" >&2
+            exit 1
+          fi
+          if ! printf '%s\n' "$permissions" | grep -Fxq 'android.permission.INTERNET'; then
+            echo "Required android.permission.INTERNET permission is missing." >&2
+            exit 1
+          fi
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mediasandbox-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Media Sandbox</string>
+    <string name="url_hint">HTTPS video URL</string>
+    <string name="download">Download to quarantine</string>
+    <string name="nuke">Cryptographic Nuke</string>
+    <string name="empty_library">No quarantined videos.</string>
+    <string name="security_notice">Only MP4, MKV, and WebM file headers are accepted. Playback uses encrypted local files only.</string>
+    <string name="confirm_nuke_title">Erase quarantined videos?</string>
+    <string name="confirm_nuke_message">Their per-file keys will be destroyed and their encrypted files deleted. This cannot be undone.</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Erase</string>
+</resources>
